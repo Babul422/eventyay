@@ -110,6 +110,7 @@ function async_task_check_error(jqXHR, textStatus, errorThrown) {
         ));
         form_handlers($("body"));
         setup_collapsible_details($("body"));
+        window.eventyayUnsavedChanges?.scanForms?.(document.body);
     } else if (c.length > 0) {
         // This is some kind of 500/404/403 page, show it in an overlay
         $("body").data('ajaxing', false);
@@ -209,6 +210,7 @@ function async_task_error(jqXHR, textStatus, errorThrown) {
                 $("#page-wrapper").html(respdom.find("#page-wrapper").html());
                 form_handlers($("#page-wrapper"));
                 setup_collapsible_details($("#page-wrapper"));
+                window.eventyayUnsavedChanges?.scanForms?.(document.getElementById('page-wrapper'));
             } else {
                 $("body").html(jqXHR.responseText.substring(
                     jqXHR.responseText.indexOf("<body"),
@@ -216,6 +218,7 @@ function async_task_error(jqXHR, textStatus, errorThrown) {
                 ));
                 form_handlers($("body"));
                 setup_collapsible_details($("body"));
+                window.eventyayUnsavedChanges?.scanForms?.(document.body);
             }
 
         } else if (c.length > 0) {
@@ -242,7 +245,6 @@ $(function () {
     $("body").on('submit', 'form[data-asynctask]', function (e) {
         e.preventDefault();
         var $form = $(this);
-        $form.removeClass("dirty");  // Avoid problems with are-you-sure.js
         if ($("body").data('ajaxing')) {
             return;
         }
